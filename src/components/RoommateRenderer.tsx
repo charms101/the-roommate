@@ -246,83 +246,30 @@ export default function RoommateRenderer({
         }
 
         if (eyeScaleY <= 0.15) {
-          // Closed eyes lashes
+          // Closed eyes lashes/lines
           ctx.strokeStyle = '#2b1b17';
-          ctx.lineWidth = 3.5;
+          ctx.lineWidth = 3.0;
           ctx.lineCap = 'round';
           
           ctx.beginPath();
-          ctx.moveTo(leftEyeCanvasX - eyeW * 1.1, eyeCanvasY);
-          ctx.quadraticCurveTo(leftEyeCanvasX, eyeCanvasY + 3, leftEyeCanvasX + eyeW * 1.1, eyeCanvasY);
+          ctx.moveTo(leftEyeCanvasX - width * 0.005, eyeCanvasY);
+          ctx.lineTo(leftEyeCanvasX + width * 0.005, eyeCanvasY);
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.moveTo(rightEyeCanvasX - eyeW * 1.1, eyeCanvasY);
-          ctx.quadraticCurveTo(rightEyeCanvasX, eyeCanvasY + 3, rightEyeCanvasX + eyeW * 1.1, eyeCanvasY);
+          ctx.moveTo(rightEyeCanvasX - width * 0.005, eyeCanvasY);
+          ctx.lineTo(rightEyeCanvasX + width * 0.005, eyeCanvasY);
           ctx.stroke();
         } else {
-          // Eye whites (sclera)
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.ellipse(leftEyeCanvasX, eyeCanvasY, eyeW, eyeH * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.ellipse(rightEyeCanvasX, eyeCanvasY, eyeW, eyeH * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Iris coordinates (shifted by tracking)
-          const leftIrisX = leftEyeCanvasX + eyeDx;
-          const leftIrisY = eyeCanvasY + eyeDy * eyeScaleY;
-          const rightIrisX = rightEyeCanvasX + eyeDx;
-          const rightIrisY = eyeCanvasY + eyeDy * eyeScaleY;
-          const irisR = eyeH * 0.9;
-
-          // Draw Irises (dark brown)
+          // Open eye: draw two simple small dots (solid charcoal circles)
+          const dotRadius = width * 0.0075;
           ctx.fillStyle = '#2b1b17';
-          ctx.beginPath();
-          ctx.ellipse(leftIrisX, leftIrisY, irisR * 1.2, irisR * 1.45 * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.ellipse(rightIrisX, rightIrisY, irisR * 1.2, irisR * 1.45 * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Draw Glowing Cyber Rings (AI mood tracker)
-          ctx.save();
-          ctx.strokeStyle = eyeColors.base;
-          ctx.lineWidth = 1.5;
-          ctx.shadowColor = eyeColors.base;
-          ctx.shadowBlur = 6;
           
           ctx.beginPath();
-          ctx.ellipse(leftIrisX, leftIrisY, irisR * 0.8, irisR * 0.95 * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.ellipse(rightIrisX, rightIrisY, irisR * 0.8, irisR * 0.95 * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-
-          // Draw Pupils (black)
-          ctx.fillStyle = '#050302';
-          ctx.beginPath();
-          ctx.ellipse(leftIrisX, leftIrisY, irisR * 0.45, irisR * 0.55 * eyeScaleY, 0, 0, Math.PI * 2);
-          ctx.ellipse(rightIrisX, rightIrisY, irisR * 0.45, irisR * 0.55 * eyeScaleY, 0, 0, Math.PI * 2);
+          // Apply tracking offsets (scaled down to keep inside eye region)
+          ctx.ellipse(leftEyeCanvasX + eyeDx * 0.4, eyeCanvasY + eyeDy * 0.4 * eyeScaleY, dotRadius, dotRadius * eyeScaleY, 0, 0, Math.PI * 2);
+          ctx.ellipse(rightEyeCanvasX + eyeDx * 0.4, eyeCanvasY + eyeDy * 0.4 * eyeScaleY, dotRadius, dotRadius * eyeScaleY, 0, 0, Math.PI * 2);
           ctx.fill();
-
-          // Draw highlights (glossy reflections)
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(leftIrisX - irisR * 0.35, leftIrisY - irisR * 0.35 * eyeScaleY, irisR * 0.25, 0, Math.PI * 2);
-          ctx.arc(rightIrisX - irisR * 0.35, rightIrisY - irisR * 0.35 * eyeScaleY, irisR * 0.25, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Draw thick upper eyelashes
-          ctx.strokeStyle = '#2b1b17';
-          ctx.lineWidth = 3.5;
-          ctx.lineCap = 'round';
-          
-          ctx.beginPath();
-          ctx.moveTo(leftEyeCanvasX - eyeW * 1.15, eyeCanvasY - eyeH * 0.2);
-          ctx.quadraticCurveTo(leftEyeCanvasX, eyeCanvasY - eyeH * 1.25, leftEyeCanvasX + eyeW * 1.15, eyeCanvasY - eyeH * 0.2);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(rightEyeCanvasX - eyeW * 1.15, eyeCanvasY - eyeH * 0.2);
-          ctx.quadraticCurveTo(rightEyeCanvasX, eyeCanvasY - eyeH * 1.25, rightEyeCanvasX + eyeW * 1.15, eyeCanvasY - eyeH * 0.2);
-          ctx.stroke();
         }
 
         // Draw mouth (deforms to speak)
@@ -344,21 +291,17 @@ export default function RoommateRenderer({
 
         if (isSpeaking) {
           // Open mouth representing speech amplitude (guaranteed non-negative to prevent IndexSizeError)
-          const speakAmt = Math.max(0.1, Math.sin(Date.now() * 0.05) * voiceVol * 0.2 + 1.5);
+          const speakAmt = Math.max(0.1, Math.sin(Date.now() * 0.05) * voiceVol * 0.15 + 1.0);
           ctx.fillStyle = '#1e110d';
           ctx.beginPath();
-          ctx.ellipse(mouthCanvasX, mouthCanvasY, mouthW * 0.5, speakAmt, 0, 0, Math.PI * 2);
+          ctx.ellipse(mouthCanvasX, mouthCanvasY, mouthW * 0.35, speakAmt, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         } else {
-          // Smiley/neutral/frowny line based on mood
-          let curveY = 1.0;
-          if (mood === 'supportive' || mood === 'proud') curveY = -1.5;
-          if (mood === 'disappointed' || mood === 'judgmental' || mood === 'concerned') curveY = 1.5;
-
+          // Flat neutral straight line (no smile/frown curve)
           ctx.beginPath();
-          ctx.moveTo(mouthCanvasX - mouthW * 0.6, mouthCanvasY);
-          ctx.quadraticCurveTo(mouthCanvasX, mouthCanvasY + curveY, mouthCanvasX + mouthW * 0.6, mouthCanvasY);
+          ctx.moveTo(mouthCanvasX - mouthW * 0.45, mouthCanvasY);
+          ctx.lineTo(mouthCanvasX + mouthW * 0.45, mouthCanvasY);
           ctx.stroke();
         }
       }

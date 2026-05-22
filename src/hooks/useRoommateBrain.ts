@@ -132,41 +132,36 @@ export function useRoommateBrain() {
     let responseMood: RoommateResponse['mood'] = 'judgmental';
     let auraDiff = 0;
 
-    if (isCloudMode && apiKey) {
-      try {
-        setSubtitles('Thinking...');
-        const response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            message: userText,
-            key: apiKey,
-            mood: mood,
-            recentEvents: recentEvents.slice(-5),
-            aura: aura
-          }),
-        });
+    try {
+      setSubtitles('Thinking...');
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: userText,
+          key: apiKey || null,
+          mood: mood,
+          recentEvents: recentEvents.slice(-5),
+          aura: aura,
+          useLocalBrain: !isCloudMode || !apiKey,
+          chatHistory: chatLog.map(c => ({ sender: c.sender, text: c.text }))
+        }),
+      });
 
-        if (!response.ok) {
-          throw new Error('API failed');
-        }
-
-        const data = await response.json();
-        responseText = data.reply;
-        responseMood = data.mood || 'judgmental';
-        auraDiff = data.auraChange || -20;
-      } catch (err) {
-        console.warn("OpenAI API call failed, falling back to local brain", err);
-        const local = getVoiceResponse(userText, chatLog);
-        responseText = local.text;
-        responseMood = local.mood;
-        auraDiff = local.auraChange;
+      if (!response.ok) {
+        throw new Error('API failed');
       }
-    } else {
-      // Local Mode matching
-      const local = getVoiceResponse(userText, chatLog);
+
+      const data = await response.json();
+      responseText = data.reply;
+      responseMood = data.mood || 'judgmental';
+      auraDiff = data.auraChange || -20;
+    } catch (err) {
+      console.warn("API call failed, falling back to local client-side brain", err);
+      // Fallback: run local brain locally in browser
+      const local = getVoiceResponse(userText, chatLog.map(c => ({ sender: c.sender, text: c.text })));
       responseText = local.text;
       responseMood = local.mood;
       auraDiff = local.auraChange;
@@ -185,7 +180,7 @@ export function useRoommateBrain() {
       mood: responseMood,
     };
     setChatLog(prev => [...prev, roommateMsg]);
-  }, [isCloudMode, apiKey, speak, mood, recentEvents, aura]);
+  }, [isCloudMode, apiKey, speak, mood, recentEvents, aura, chatLog]);
 
   // 4. Handle Webcam CV triggers (interrupts immediately if needed)
   const handleCVTrigger = useCallback((action: string) => {

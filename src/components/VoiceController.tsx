@@ -9,15 +9,28 @@ interface VoiceControllerProps {
 }
 
 export default function VoiceController({ onSendMessage, isSpeaking }: VoiceControllerProps) {
-  const [isListening, setIsListening] = useState(false);
+  // Start in listening mode by default so roommate listens automatically
+  const [isListening, setIsListening] = useState(true);
   const [interimTranscript, setInterimTranscript] = useState('');
   const [textInput, setTextInput] = useState('');
   const [showTextInput, setShowTextInput] = useState(false);
   
   const recognitionRef = useRef<any>(null);
   const restartTimerRef = useRef<NodeJS.Timeout | null>(null);
+  
+  // Refs to avoid stale closures in event listeners
+  const isSpeakingRef = useRef(isSpeaking);
+  const isListeningRef = useRef(isListening);
 
-  // Initialize Speech Recognition
+  useEffect(() => {
+    isSpeakingRef.current = isSpeaking;
+  }, [isSpeaking]);
+
+  useEffect(() => {
+    isListeningRef.current = isListening;
+  }, [isListening]);
+
+  // 1. Initialize Speech Recognition instance once
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -33,13 +46,14 @@ export default function VoiceController({ onSendMessage, isSpeaking }: VoiceCont
       return;
     }
 
-    let rec;
+    let rec: any;
     try {
       rec = new SpeechRecognition();
     } catch (err) {
-      console.warn("Failed to instantiate SpeechRecognition (likely blocked or unsupported in this sandbox):", err);
+      console.warn("Failed to instantiate SpeechRecognition:", err);
       return;
     }
+
     rec.continuous = true;
     rec.interimResults = true;
     rec.lang = 'en-US';
@@ -49,8 +63,8 @@ export default function VoiceController({ onSendMessage, isSpeaking }: VoiceCont
     };
 
     rec.onresult = (event: any) => {
-      // Don't listen to user speech if roommate is talking
-      if (isSpeaking) return;
+      // Don't process user speech if roommate is talking
+      if (isSpeakingRef.current) return;
 
       let finalResult = '';
       let interimResult = '';
@@ -79,13 +93,14 @@ export default function VoiceController({ onSendMessage, isSpeaking }: VoiceCont
     };
 
     rec.onend = () => {
-      setIsListening(false);
       setInterimTranscript('');
-      // Auto-restart if we want continuous listening
-      if (recognitionRef.current && isListening) {
+      // Auto-restart if we want continuous listening and roommate is NOT speaking
+      if (isListeningRef.current && !isSpeakingRef.current) {
         restartTimerRef.current = setTimeout(() => {
           try {
-            recognitionRef.current.start();
+            if (recognitionRef.current && isListeningRef.current && !isSpeakingRef.current) {
+              recognitionRef.current.start();
+            }
           } catch (e) {
             // Already started
           }
@@ -95,14 +110,47 @@ export default function VoiceController({ onSendMessage, isSpeaking }: VoiceCont
 
     recognitionRef.current = rec;
 
+    // Trigger initial start if we should be listening on mount
+    if (isListeningRef.current && !isSpeakingRef.current) {
+      try {
+        recognitionRef.current.start();
+      } catch (e) {
+        console.warn("Microphone start blocked on mount; user interaction required.", e);
+      }
+    }
+
     return () => {
       if (restartTimerRef.current) clearTimeout(restartTimerRef.current);
       if (recognitionRef.current) {
         recognitionRef.current.onend = null;
-        recognitionRef.current.stop();
+        recognitionRef.current.onstart = null;
+        recognitionRef.current.onresult = null;
+        recognitionRef.current.onerror = null;
+        try {
+          recognitionRef.current.stop();
+        } catch (e) {}
       }
     };
-  }, [onSendMessage, isSpeaking, isListening]);
+  }, [onSendMessage]);
+
+  // 2. Start/Stop Speech Recognition reactively when isListening or isSpeaking changes
+  useEffect(() => {
+    if (!recognitionRef.current) return;
+
+    if (isListening && !isSpeaking) {
+      try {
+        recognitionRef.current.start();
+      } catch (e) {
+        // Already started or busy
+      }
+    } else {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {
+        // Already stopped
+      }
+    }
+  }, [isListening, isSpeaking]);
 
   // Handle manual start/stop microphone listening
   const toggleListening = () => {
@@ -112,17 +160,7 @@ export default function VoiceController({ onSendMessage, isSpeaking }: VoiceCont
       return;
     }
 
-    if (isListening) {
-      setIsListening(false);
-      recognitionRef.current.stop();
-    } else {
-      setInterimTranscript('');
-      try {
-        recognitionRef.current.start();
-      } catch (e) {
-        console.error(e);
-      }
-    }
+    setIsListening(prev => !prev);
   };
 
   const handleSendText = (e: React.FormEvent) => {

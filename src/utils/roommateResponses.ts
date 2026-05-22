@@ -108,7 +108,7 @@ export const VOICE_RESPONSES: { keywords: string[]; responses: RoommateResponse[
     ]
   },
   {
-    keywords: ["food", "eat", "ramen", "hungry", "order"],
+    keywords: ["food", "eat", "ramen", "hungry", "order", "pizza", "burger", "cook"],
     responses: [
       { text: "Brother, there is food literally six feet away from you. Go cook.", mood: "disappointed", auraChange: -20 },
       { text: "Babe, you ordered UberEats twice yesterday. Your bank account is crying.", mood: "concerned", auraChange: -100 },
@@ -145,6 +145,94 @@ export const VOICE_RESPONSES: { keywords: string[]; responses: RoommateResponse[
       { text: "Bro, I am an ancient sand being trapped in a laptop inside a college dorm. Don't ask me.", mood: "emotionally unavailable", auraChange: -10 },
       { text: "Honey, life is just a series of side projects that get abandoned at 2 AM. Chill.", mood: "supportive", auraChange: 50 },
       { text: "Bestie, we're all just floating dust in a giant terminal. Let's get coffee.", mood: "proud", auraChange: 80 }
+    ]
+  },
+  {
+    keywords: ["game", "gaming", "valorant", "league", "minecraft", "fortnite", "xbox", "playstation", "nintendo", "console", "steam"],
+    responses: [
+      { text: "Gaming? Bestie, your GPA is already at room temperature. Put the controller down.", mood: "judgmental", auraChange: -80 },
+      { text: "Bro is trying to rank up in Valorant while ranking down in real life. Real.", mood: "chaotic", auraChange: -50 },
+      { text: "Dude, Minecraft won't pay your student loans. Go study.", mood: "disappointed", auraChange: -60 }
+    ]
+  },
+  {
+    keywords: ["coffee", "monster", "caffeine", "energy drink", "tea", "starbucks", "latte", "espresso"],
+    responses: [
+      { text: "Caffeine addiction detected. Bestie, your heart is beating in a 4/4 time signature. Relax.", mood: "concerned", auraChange: -30 },
+      { text: "Honey, another Monster? You're going to vibrate into a higher dimension. Drink some water.", mood: "concerned", auraChange: -40 },
+      { text: "Drinking coffee to stay awake for code that won't compile? Classic developer move.", mood: "judgmental", auraChange: -20 }
+    ]
+  },
+  {
+    keywords: ["class", "lecture", "professor", "exam", "midterm", "test", "quiz", "syllabus", "grade", "fail", "pass"],
+    responses: [
+      { text: "An exam? Bro, studying the day before is a bold strategy. Let's see if it pays off.", mood: "judgmental", auraChange: -40 },
+      { text: "Bestie, the syllabus is not a suggestion. Go read it.", mood: "disappointed", auraChange: -30 },
+      { text: "My guy, failing this test means we're both sleeping in a cardboard box next semester. Study.", mood: "concerned", auraChange: -80 }
+    ]
+  },
+  {
+    keywords: ["bug", "error", "crash", "compile", "git", "github", "merge", "pull request", "stack overflow", "chatgpt"],
+    responses: [
+      { text: "A bug? Have you tried turning your brain off and on again? Usually works.", mood: "chaotic", auraChange: -10 },
+      { text: "Bro, Stack Overflow is carrying your entire academic career. Show some respect.", mood: "proud", auraChange: 40 },
+      { text: "Babe, copy-pasting code from ChatGPT is not programming. It's plagiarism with extra steps.", mood: "judgmental", auraChange: -50 }
+    ]
+  },
+  {
+    keywords: ["javascript", "typescript", "react", "nextjs", "python", "rust", "c++", "java", "css", "html"],
+    responses: [
+      { text: "Javascript? Bro, that language is held together by hope, vibes, and 'undefined is not a function'.", mood: "judgmental", auraChange: -30 },
+      { text: "React? Ah, yes. Re-rendering your components 47 times a second. Peak performance.", mood: "chaotic", auraChange: -20 },
+      { text: "Python? Real. The language where whitespace determines your mental stability.", mood: "disappointed", auraChange: -10 }
+    ]
+  },
+  {
+    keywords: ["gym", "workout", "exercise", "run", "lift", "weights", "fitness"],
+    responses: [
+      { text: "Gym? Bro, working on your physical muscles won't save your academic aura.", mood: "judgmental", auraChange: -20 },
+      { text: "Lifting weights? Slay. But can you lift your GPA? That's the real heavy weight.", mood: "supportive", auraChange: 50 },
+      { text: "Bestie is working out to run away from their problems. I respect the cardio.", mood: "proud", auraChange: 40 }
+    ]
+  },
+  {
+    keywords: ["movie", "netflix", "youtube", "anime", "show", "watch", "video"],
+    responses: [
+      { text: "Watching stuff instead of working? Honey, that queue is longer than your list of accomplishments.", mood: "judgmental", auraChange: -40 },
+      { text: "Anime? Bestie, unless it's an anime about compiler design, close the tab.", mood: "disappointed", auraChange: -30 },
+      { text: "My guy is watching YouTube tutorials on 'how to study' instead of actually studying. Irony.", mood: "chaotic", auraChange: -20 }
+    ]
+  },
+  {
+    keywords: ["broke", "money", "rich", "job", "career", "interview", "resume", "internship", "salary"],
+    responses: [
+      { text: "Broke? Real. Maybe if you spent less on UberEats and more time on LeetCode...", mood: "judgmental", auraChange: -50 },
+      { text: "Internship search is tough, my guy. But staring at the rejection email won't fix it.", mood: "concerned", auraChange: -30 },
+      { text: "Career prep? Slay. Let's start by putting some actual projects on that resume.", mood: "supportive", auraChange: 60 }
+    ]
+  },
+  {
+    keywords: ["rain", "weather", "outside", "hot", "cold", "sunny", "winter", "summer"],
+    responses: [
+      { text: "Outside? Never heard of it. Is that a new npm package?", mood: "chaotic", auraChange: -10 },
+      { text: "Rainy days are perfect for debugging and crying. Mostly crying.", mood: "supportive", auraChange: 20 },
+      { text: "Bro, it's nice outside. Go touch some grass. For your health.", mood: "concerned", auraChange: 40 }
+    ]
+  },
+  {
+    keywords: ["music", "song", "spotify", "playlist", "listen", "artist"],
+    responses: [
+      { text: "Listening to music? Bestie, lofi hip hop beats to study/relax to can only do so much.", mood: "judgmental", auraChange: -10 },
+      { text: "Bro, your playlist is a cry for help. Let's put on some productivity beats.", mood: "concerned", auraChange: -30 },
+      { text: "Slay. But is the beat matching your typing speed, or are we just vibing?", mood: "supportive", auraChange: 30 }
+    ]
+  },
+  {
+    keywords: ["clean", "laundry", "trash", "messy", "room", "chores"],
+    responses: [
+      { text: "Cleaning? Slay. The toxic energy in here was starting to affect my canvas rendering.", mood: "supportive", auraChange: 50 },
+      { text: "Bro, laundry has been sitting in the basket for a business week. Do it.", mood: "disappointed", auraChange: -30 },
+      { text: "Throwing out the trash? Good. Start with that buggy code block on line 45.", mood: "chaotic", auraChange: -20 }
     ]
   }
 ];
@@ -339,6 +427,50 @@ const DYNAMIC_RULES: Rule[] = [
   }
 ];
 
+const STOP_WORDS = new Set([
+  'the', 'and', 'of', 'to', 'in', 'is', 'that', 'it', 'for', 'on', 'with', 'as', 'at', 'by', 'an', 'be', 'this', 'are', 'from',
+  'or', 'had', 'have', 'has', 'but', 'not', 'what', 'all', 'were', 'we', 'when', 'your', 'can', 'said', 'there', 'use', 'each',
+  'which', 'she', 'do', 'how', 'their', 'if', 'will', 'up', 'other', 'about', 'out', 'many', 'then', 'them', 'these', 'so', 'some',
+  'her', 'would', 'make', 'like', 'him', 'into', 'look', 'two', 'more', 'write', 'go', 'see', 'number', 'no', 'way', 'could',
+  'people', 'my', 'than', 'first', 'been', 'call', 'who', 'its', 'now', 'find', 'long', 'down', 'day', 'did', 'get', 'come', 'made',
+  'may', 'part', 'should', 'you', 'your', 'me', 'i', 'im', 'ive', 'ill', 'id', 'going', 'want', 'please', 'thanks', 'thank', 'okay',
+  'yeah', 'yes', 'yep', 'hello', 'hey', 'whats', 'just', 'really', 'very', 'much', 'am', 'was', 'are', 'were', 'been', 'being',
+  'here', 'there', 'who', 'why', 'how', 'what', 'where', 'when', 'which', 'whom', 'whose', 'this', 'that', 'these', 'those',
+  'about', 'above', 'after', 'again', 'against', 'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other', 'some', 'such',
+  'own', 'same', 'so', 'than', 'too', 'very', 's', 't', 'can', 'will', 'just', 'don', 'should', 'now', 'hey', 'hello', 'yo',
+  'hi', 'bro', 'bestie', 'dude', 'guy', 'babe', 'honey', 'roommate', 'gonna', 'wanna'
+]);
+
+const DYNAMIC_TEMPLATES: RoommateResponse[] = [
+  { text: "{0}? Bestie, talking about {0} is not going to help you pass this class.", mood: "judgmental", auraChange: -30 },
+  { text: "Honestly, my guy, prioritizing {0} right now is a bold choice. A wrong choice, but bold.", mood: "disappointed", auraChange: -40 },
+  { text: "Babe, {0} is not in the syllabus. Close the tab and sit up straight.", mood: "concerned", auraChange: -20 },
+  { text: "Why are we discussing {0} when there are 47 open merge conflicts on your branch?", mood: "chaotic", auraChange: -50 },
+  { text: "Bro, {0} sounds like an academic side quest. Focus.", mood: "judgmental", auraChange: -35 },
+  { text: "Adjust your spine, bestie. Worrying about {0} is bad for your alignment.", mood: "concerned", auraChange: -15 },
+  { text: "Slay. But did you compile your {0} or are we just vibing?", mood: "supportive", auraChange: 40 },
+  { text: "Worrying about {0} while your posture looks like a shrimp is wild. Fix your spine.", mood: "concerned", auraChange: -25 },
+  { text: "Is {0} the reason you've been doomscrolling for the last hour? Put the phone down.", mood: "judgmental", auraChange: -60 },
+  { text: "{0}? Honey, your memory leak in production is more urgent than this.", mood: "chaotic", auraChange: -80 },
+  { text: "Bro, unless {0} raises your GPA by at least 1.5 points, I do not want to hear it.", mood: "disappointed", auraChange: -45 },
+  { text: "Bestie, you are talking about {0} like you actually have your life together. We both know the truth.", mood: "judgmental", auraChange: -30 },
+  { text: "Are you using {0} to procrastinate on your laundry? Because your room is a biohazard.", mood: "disappointed", auraChange: -35 },
+  { text: "Did you just say {0}? Honestly, that is the most computer science major thing you've said all day.", mood: "chaotic", auraChange: 20 }
+];
+
+
+function capitalize(str: string): string {
+  if (!str) return str;
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function extractContentWords(text: string): string[] {
+  return text.toLowerCase()
+    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "")
+    .split(/\s+/)
+    .filter(w => w.length > 2 && !STOP_WORDS.has(w));
+}
+
 export function getVoiceResponse(
   transcript: string, 
   history?: { sender: 'user' | 'roommate'; text: string }[]
@@ -367,7 +499,15 @@ export function getVoiceResponse(
         const swappedGroup = cleanAndSwapPronouns(capturedGroup);
         const index = Math.floor(Math.random() * rule.responses.length);
         const template = rule.responses[index];
-        const text = template.text.replace("{0}", swappedGroup);
+        
+        // Capitalize only at start of sentence
+        const text = template.text.split("{0}").map((part, idx) => {
+          if (idx === 0) return part;
+          const prev = template.text.split("{0}")[idx - 1];
+          const isStart = prev === "" || prev.trim() === "";
+          return (isStart ? capitalize(swappedGroup) : swappedGroup) + part;
+        }).join("");
+
         return {
           text,
           mood: template.mood,
@@ -387,7 +527,30 @@ export function getVoiceResponse(
     }
   }
 
-  // 4. General question fallback
+  // 4. Content Word Extraction (ELIZA Fallback)
+  const contentWords = extractContentWords(transcript);
+  if (contentWords.length > 0) {
+    // Sort by length to pick the most specific word (longest)
+    const longestWord = contentWords.sort((a, b) => b.length - a.length)[0];
+    const index = Math.floor(Math.random() * DYNAMIC_TEMPLATES.length);
+    const template = DYNAMIC_TEMPLATES[index];
+    
+    // Capitalize only at start of sentence
+    const text = template.text.split("{0}").map((part, idx) => {
+      if (idx === 0) return part;
+      const prev = template.text.split("{0}")[idx - 1];
+      const isStart = prev === "" || prev.trim() === "";
+      return (isStart ? capitalize(longestWord) : longestWord) + part;
+    }).join("");
+
+    return {
+      text,
+      mood: template.mood,
+      auraChange: template.auraChange
+    };
+  }
+
+  // 5. General question fallback
   if (lower.includes('?')) {
     const questionFallbacks = [
       { text: "Bro, why are you asking so many questions? Just write the code, it's not that deep.", mood: "judgmental", auraChange: -30 },
@@ -397,7 +560,7 @@ export function getVoiceResponse(
     return questionFallbacks[Math.floor(Math.random() * questionFallbacks.length)] as RoommateResponse;
   }
 
-  // 5. Default conversational fallbacks
+  // 6. Default conversational fallbacks
   const generalFallbacks = [
     { text: "Real. So, are we going to write code or just keep chat-spamming me?", mood: "judgmental", auraChange: -10 },
     { text: "I hear you, bestie. But the clock is ticking and your GPA isn't going to raise itself.", mood: "concerned", auraChange: -20 },
